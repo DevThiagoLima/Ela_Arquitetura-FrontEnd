@@ -8,7 +8,6 @@ export async function login(payload: LoginRequest): Promise<LoginResponse> {
   return data;
 }
 
-/** Revoga o refresh token no servidor. */
 export async function logout(refreshToken: string): Promise<void> {
   await api.post('/api/auth/logout', { refreshToken });
 }

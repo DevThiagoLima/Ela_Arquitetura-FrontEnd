@@ -15,7 +15,6 @@ import { fonts } from '../theme/tipografia';
 import type { Funcionario } from '../types/funcionario';
 import { Scale, useResponsive } from '../utils/responsividade';
 
-// Aba dentro do stack: abre as telas de cadastro e informações, que ficam no stack.
 type Navegacao = CompositeNavigationProp<
   BottomTabNavigationProp<AbasParamList, 'Funcionarios'>,
   NativeStackNavigationProp<RootStackParamList>
@@ -30,8 +29,6 @@ export function TelaFuncionarios() {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
 
-  // Recarrega sempre que a tela fica visível: ao trocar de aba e ao voltar
-  // do cadastro, da edição ou da exclusão.
   useFocusEffect(
     useCallback(() => {
       let ativo = true;

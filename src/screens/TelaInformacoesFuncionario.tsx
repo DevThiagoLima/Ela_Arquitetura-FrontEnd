@@ -27,7 +27,6 @@ export default function TelaInformacoesFuncionario() {
   const [funcionario, setFuncionario] = useState<Funcionario | null>(null);
   const [erro, setErro] = useState<string | null>(null);
 
-  // Busca de novo a cada foco, para refletir o que foi salvo na edição.
   useFocusEffect(
     useCallback(() => {
       let ativo = true;

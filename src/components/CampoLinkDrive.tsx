@@ -12,17 +12,11 @@ import { CaixaConfirmacao } from './CaixaConfirmacao';
 
 type Props = {
   link: string | null;
-  /** Projeto concluído fica só para consulta (ainda dá para copiar e abrir o link). */
   editavel: boolean;
-  /** Devem lançar erro se a API recusar; a mensagem aparece abaixo do campo. */
   onSalvar: (link: string) => Promise<void>;
   onRemover: () => Promise<void>;
 };
 
-/**
- * Item "Link do Drive" do card (Figma): sem link, é um campo para colar o link;
- * com link, mostra o link com os botões de copiar, editar e excluir.
- */
 export function CampoLinkDrive({ link, editavel, onSalvar, onRemover }: Props) {
   const { s } = useResponsive();
   const styles = useMemo(() => createStyles(s), [s]);
@@ -35,7 +29,6 @@ export function CampoLinkDrive({ link, editavel, onSalvar, onRemover }: Props) {
   const [erro, setErro] = useState<string | null>(null);
   const timerCopiado = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Trocou de projeto: sai da edição e descarta o que estava digitado.
   useEffect(() => {
     setEditando(false);
     setTexto('');

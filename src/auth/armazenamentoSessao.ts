@@ -5,8 +5,6 @@ import type { Sessao } from '../types/autenticacao';
 
 const CHAVE = 'ela-arquitetura.sessao';
 
-// O SecureStore (Keychain no iOS, Keystore no Android) não existe na versão web, que só é
-// usada em desenvolvimento (expo start --web). Lá a sessão fica no localStorage.
 const naWeb = Platform.OS === 'web';
 
 export async function carregarSessao(): Promise<Sessao | null> {
@@ -17,7 +15,6 @@ export async function carregarSessao(): Promise<Sessao | null> {
     const sessao = JSON.parse(bruto) as Partial<Sessao>;
     return sessao.token && sessao.refreshToken ? (sessao as Sessao) : null;
   } catch {
-    // Dado corrompido ou armazenamento indisponível: começa deslogado.
     return null;
   }
 }

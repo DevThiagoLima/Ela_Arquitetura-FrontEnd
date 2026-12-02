@@ -30,7 +30,6 @@ export default function TelaExclusaoFuncionario() {
     setExcluindo(true);
     try {
       await excluirFuncionario(funcionarioId);
-      // Volta direto para a lista (que recarrega ao ter foco), pulando as informações.
       navigation.popTo('Abas', { screen: 'Funcionarios' });
     } catch (e) {
       setErro(getFuncionariosErrorMessage(e));

@@ -8,14 +8,12 @@ import { Scale, useResponsive } from '../utils/responsividade';
 type Props = {
   titulo: string;
   onPress: () => void;
-  /** Cor de fundo; padrão é a cor primária (ex.: colors.danger para "Excluir"). */
   cor?: string;
   carregando?: boolean;
   desabilitado?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
-/** Botão de ação dos cards (Editar/Excluir/Cancelar), no estilo do Figma. */
 export function BotaoAcao({
   titulo,
   onPress,

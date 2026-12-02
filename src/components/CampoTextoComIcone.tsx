@@ -9,7 +9,6 @@ import { Scale, useResponsive } from '../utils/responsividade';
 
 type Props = TextInputProps & {
   icon: ComponentProps<typeof Ionicons>['name'];
-  /** Elemento exibido no canto direito do campo (ex.: botão de mostrar senha). */
   rightElement?: ReactNode;
   ref?: Ref<TextInputInstance>;
 };

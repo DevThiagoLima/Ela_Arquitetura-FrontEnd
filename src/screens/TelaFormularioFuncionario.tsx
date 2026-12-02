@@ -29,7 +29,6 @@ const logo = require('../../assets/logo.png');
 type Navegacao = NativeStackNavigationProp<RootStackParamList>;
 type Rota = RouteProp<RootStackParamList, 'FormularioFuncionario'>;
 
-/** Cadastro (sem parâmetro) e edição (com o funcionário, campos já preenchidos). */
 export default function TelaFormularioFuncionario() {
   const { s } = useResponsive();
   const insets = useSafeAreaInsets();
@@ -83,8 +82,6 @@ export default function TelaFormularioFuncionario() {
       } else {
         await cadastrarFuncionario(payload);
       }
-      // Mostra a confirmação por 1 segundo e volta: na edição, para as informações;
-      // no cadastro, para a lista. As duas telas recarregam sozinhas ao ter foco.
       setSucesso(true);
       setTimeout(() => navigation.goBack(), 1000);
     } catch (e) {

@@ -1,4 +1,3 @@
-// Resposta de https://viacep.com.br/ws/{cep}/json/ (só os campos usados).
 export interface EnderecoViaCep {
   cep: string;
   logradouro: string;

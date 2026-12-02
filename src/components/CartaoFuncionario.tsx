@@ -11,10 +11,8 @@ import { Scale, useResponsive } from '../utils/responsividade';
 
 type Props = {
   funcionario: Funcionario;
-  /** Tela de informações: mostra também o aniversário e textos maiores. */
   detalhado?: boolean;
   onPress?: () => void;
-  /** Conteúdo abaixo dos campos (ex.: botões Editar/Excluir). */
   children?: ReactNode;
 };
 

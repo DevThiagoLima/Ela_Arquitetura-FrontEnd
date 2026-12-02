@@ -10,7 +10,6 @@ type Props = {
   nome: string;
   telefone: string;
   email: string | null;
-  /** Com mais de um projeto, o card mostra a marca "N projetos". */
   quantidadeProjetos?: number;
   onPress?: () => void;
 };

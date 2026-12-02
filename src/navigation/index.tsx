@@ -28,7 +28,6 @@ function Abas() {
             const rota = state.routes.find((r) => r.name === aba);
             if (!rota) return;
 
-            // Avisa a tela do toque, como a barra padrão faz (a TelaClientes usa para recarregar).
             navigation.emit({ type: 'tabPress', target: rota.key, canPreventDefault: true });
             navigation.navigate(aba);
           }}

@@ -24,7 +24,6 @@ import { Scale, useResponsive } from '../utils/responsividade';
 const logo = require('../../assets/logo.png');
 
 type Props = {
-  /** Chamado quando o login dá certo; o App guarda a sessão e abre a navegação. */
   onLoginSuccess?: (data: LoginResponse) => void;
 };
 
@@ -136,12 +135,10 @@ const createStyles = (s: Scale) =>
       flex: 1,
     },
 
-
     safeArea: {
       flex: 1,
       backgroundColor: colors.background,
     },
-
 
     scrollContent: {
       flexGrow: 1,
@@ -150,7 +147,6 @@ const createStyles = (s: Scale) =>
       paddingHorizontal: s(17),
       paddingVertical: s(24),
     },
-
 
     card: {
       width: '100%',
@@ -167,14 +163,12 @@ const createStyles = (s: Scale) =>
       elevation: 8,
     },
 
-
     logo: {
       alignSelf: 'center',
       width: s(94),
       height: s(57),
       marginBottom: s(16),
     },
-
 
     label: {
       marginLeft: s(19),
@@ -185,11 +179,9 @@ const createStyles = (s: Scale) =>
       color: colors.onCard,
     },
 
-
     labelSpaced: {
       marginTop: s(32),
     },
-
 
     error: {
       marginTop: s(14),
@@ -200,7 +192,6 @@ const createStyles = (s: Scale) =>
       color: colors.error,
     },
 
-    
     button: {
       marginTop: s(32),
     },

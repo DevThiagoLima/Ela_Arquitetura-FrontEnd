@@ -5,7 +5,6 @@ import { api } from './cliente';
 
 const FUNCIONARIOS_ENDPOINT = '/api/funcionarios';
 
-/** Funcionários ativos, em ordem alfabética. */
 export async function listarFuncionarios(): Promise<Funcionario[]> {
   const { data } = await api.get<Funcionario[]>(FUNCIONARIOS_ENDPOINT);
   return data;
@@ -26,12 +25,10 @@ export async function atualizarFuncionario(id: string, payload: FuncionarioReque
   return data;
 }
 
-/** A API desativa o registro: ele some da lista, mas o histórico dos projetos é mantido. */
 export async function excluirFuncionario(id: string): Promise<void> {
   await api.delete(`${FUNCIONARIOS_ENDPOINT}/${id}`);
 }
 
-/** A API responde 400 com { erros: [...] } quando algum campo é inválido. */
 export function getFuncionariosErrorMessage(error: unknown): string {
   if (isAxiosError<{ erros?: string[] }>(error)) {
     const status = error.response?.status;

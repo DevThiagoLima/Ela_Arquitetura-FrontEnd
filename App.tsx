@@ -18,10 +18,8 @@ SplashScreen.setOptions({ duration: 300, fade: true });
 
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({ OpenSans_400Regular_Italic });
-  /** Nome da usuária logada; null mostra a tela de login. */
   const [nomeUsuario, setNomeUsuario] = useState<string | null>(null);
   const [sessaoRestaurada, setSessaoRestaurada] = useState(false);
-  // Se a fonte falhar, o app abre com a fonte do sistema em vez de ficar preso na splash.
   const pronto = (fontsLoaded || fontError !== null) && sessaoRestaurada;
 
   useEffect(() => {
@@ -35,8 +33,6 @@ export default function App() {
       },
     });
 
-    // Reabre o app já logado se houver sessão guardada. Se o token tiver vencido,
-    // a primeira requisição recebe 401 e o cliente da API renova sozinho.
     carregarSessao()
       .then((sessao) => {
         if (sessao) {
@@ -47,7 +43,6 @@ export default function App() {
       .finally(() => setSessaoRestaurada(true));
   }, []);
 
-  // A splash nativa fica na tela enquanto a fonte e a sessão carregam; depois o app abre direto.
   useEffect(() => {
     if (pronto) SplashScreen.hideAsync();
   }, [pronto]);
@@ -63,7 +58,6 @@ export default function App() {
     definirSessao(null);
     setNomeUsuario(null);
     await apagarSessao().catch(() => {});
-    // Melhor esforço: mesmo sem internet a usuária sai do app; o refresh token expira sozinho em 7 dias.
     if (sessao) logout(sessao.refreshToken).catch(() => {});
   }, []);
 

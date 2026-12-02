@@ -41,7 +41,6 @@ type Navegacao = NativeStackNavigationProp<RootStackParamList>;
 type Rota = RouteProp<RootStackParamList, 'Checklist'>;
 type NomeIcone = ComponentProps<typeof MaterialCommunityIcons>['name'];
 
-/** Sem preferência, abre o projeto mais recente em andamento (a API lista do mais novo). */
 function escolherProjeto(projetos: Projeto[], preferido: string | null | undefined): Projeto | null {
   return (
     projetos.find((p) => p.id === preferido) ??
@@ -55,7 +54,6 @@ export default function TelaChecklist() {
   const { s } = useResponsive();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<Navegacao>();
-  // O projeto escolhido fica na rota: o seletor e o formulário de projeto trocam por ali.
   const { clienteId, projetoId: projetoIdDaRota } = useRoute<Rota>().params;
   const styles = useMemo(() => createStyles(s, insets.top), [s, insets.top]);
 
@@ -67,7 +65,6 @@ export default function TelaChecklist() {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
   const [salvandoItemId, setSalvandoItemId] = useState<string | null>(null);
-  // Texto do campo "Adicionar item" de cada etapa, por etapaId.
   const [novosItens, setNovosItens] = useState<Record<string, string>>({});
   const [erroAcao, setErroAcao] = useState<string | null>(null);
   const [itemParaApagar, setItemParaApagar] = useState<ChecklistItem | null>(null);
@@ -79,12 +76,9 @@ export default function TelaChecklist() {
   const [alterandoStatus, setAlterandoStatus] = useState(false);
   const [avisoAcao, setAvisoAcao] = useState<string | null>(null);
   const [confirmandoEntrega, setConfirmandoEntrega] = useState(false);
-  // Projeto na tela, para recarregar sem trocar de projeto quando a rota não pede um.
   const projetoAtualRef = useRef<string | null>(null);
   const primeiraCargaRef = useRef(true);
 
-  // Na primeira carga mostra o indicador; depois de marcar um item só atualiza os dados.
-  // Mantém o projeto que está na tela, a menos que outro seja pedido (troca ou projeto recém-criado).
   const carregarChecklist = async (mostrarCarregando = true, projetoPreferido = projetoIdDaRota ?? projetoAtualRef.current) => {
     setErro(null);
     if (mostrarCarregando) setCarregando(true);
@@ -95,7 +89,6 @@ export default function TelaChecklist() {
       ]);
       const escolhido = escolherProjeto(dadosProjetos, projetoPreferido);
       const dadosEtapas = escolhido ? await listarChecklistCompleta(escolhido.id) : [];
-      // Tudo de uma vez, para o título do projeto e o checklist trocarem juntos.
       setCliente(dadosCliente);
       setProjetos(dadosProjetos);
       setProjeto(escolhido);
@@ -108,7 +101,6 @@ export default function TelaChecklist() {
     }
   };
 
-  // Recarrega ao voltar para a tela (depois de editar cliente ou projeto) e quando o projeto da rota muda.
   useFocusEffect(
     useCallback(() => {
       carregarChecklist(primeiraCargaRef.current);
@@ -116,8 +108,6 @@ export default function TelaChecklist() {
     }, [clienteId, projetoIdDaRota]),
   );
 
-  // Marca/desmarca; ao marcar o último item da etapa atual, já avança (a API pula as etapas
-  // seguintes que já estiverem com todos os itens marcados).
   const alternarItem = async (item: ChecklistItem) => {
     if (!projeto || salvandoItemId) return;
 
@@ -140,7 +130,6 @@ export default function TelaChecklist() {
     }
   };
 
-  // Chamado pelo "Apagar" da caixa de confirmação.
   const apagarItem = async () => {
     if (!projeto || !itemParaApagar) return;
 
@@ -160,7 +149,6 @@ export default function TelaChecklist() {
     }
   };
 
-  // Ao trocar de projeto, o texto digitado em "Adicionar item" não pode ir para o projeto errado.
   const trocarProjeto = (projetoId: string) => {
     if (projetoId === projeto?.id) return;
     setNovosItens({});
@@ -169,7 +157,6 @@ export default function TelaChecklist() {
     navigation.setParams({ projetoId });
   };
 
-  // Erros sobem para o CampoLinkDrive, que mostra a mensagem abaixo do campo.
   const salvarLinkDrive = async (link: string) => {
     if (!projeto) return;
     await definirLinkDrive(projeto.id, link);
@@ -182,8 +169,6 @@ export default function TelaChecklist() {
     await carregarChecklist(false);
   };
 
-  // Com todos os projetos do cliente concluídos, o card vai para a aba Concluídos; senão o cliente
-  // continua em Clientes até o último projeto ser concluído.
   const concluirProjetoAtual = async () => {
     if (!projeto || alterandoStatus) return;
 
@@ -222,7 +207,6 @@ export default function TelaChecklist() {
     }
   };
 
-  // Projeto concluído pode ser entregue mesmo com outro projeto do cliente em andamento.
   const entregarProjetoAtual = () => {
     setConfirmandoEntrega(false);
     if (!cliente || !projeto?.linkDrive) return;
@@ -232,7 +216,6 @@ export default function TelaChecklist() {
     );
   };
 
-  // Excluindo o projeto que está na tela, o card passa para o mais recente em andamento.
   const confirmarExclusaoProjeto = async () => {
     if (!projetoParaExcluir) return;
 
@@ -244,7 +227,7 @@ export default function TelaChecklist() {
         projetoAtualRef.current = null;
         setNovosItens({});
         if (projetoIdDaRota) {
-          navigation.setParams({ projetoId: undefined }); // a mudança na rota já recarrega
+          navigation.setParams({ projetoId: undefined });
         } else {
           await carregarChecklist(false, null);
         }
@@ -259,7 +242,6 @@ export default function TelaChecklist() {
     }
   };
 
-  // O cliente desativado some da lista; os projetos dele ficam guardados na API.
   const confirmarExclusaoCliente = async () => {
     setExcluindoCliente(true);
     try {
@@ -308,7 +290,6 @@ export default function TelaChecklist() {
     </View>
   );
 
-  // Pílula do projeto: abre a lista para trocar, editar ou criar projeto.
   const renderSeletorProjeto = (atual: Projeto) => (
     <View style={styles.linhaInfo}>
       <MaterialCommunityIcons name="folder-outline" size={s(20)} color={colors.icon} />
@@ -339,12 +320,9 @@ export default function TelaChecklist() {
     />
   );
 
-  // O projeto nasce com o checklist de todas as etapas, então qualquer etapa pode ser marcada
-  // e receber itens personalizados. Projeto concluído fica só para consulta.
   const renderEtapa = (etapa: EtapaDoChecklist, indice: number) => {
     const editavel = projeto?.status === 'EmAndamento';
     const novoItem = novosItens[etapa.etapaId] ?? '';
-    // A etapa final ("Conclusão e Entrega") aparece no card como o campo "Link do Drive" (Figma), não como checklist.
     const linkDrive = etapa.final;
 
     return (
@@ -374,7 +352,6 @@ export default function TelaChecklist() {
               </Text>
             </Pressable>
 
-            {/* Só itens adicionados à mão (sem sub-etapa) podem ser apagados. */}
             {editavel && !item.subEtapaId ? (
               <Pressable
                 onPress={() => setItemParaApagar(item)}
@@ -398,7 +375,6 @@ export default function TelaChecklist() {
           />
         ) : null}
 
-        {/* Concluir fica logo abaixo do Link do Drive (Figma); projeto concluído pode ser reaberto. */}
         {linkDrive && projeto ? (
           <BotaoAcao
             titulo={editavel ? 'Concluir Projeto' : 'Reabrir Projeto'}
@@ -463,7 +439,6 @@ export default function TelaChecklist() {
     }
 
     const responsavel = projeto?.funcionarios[0]?.nome ?? 'Sem responsável';
-    // "Cadastro do Cliente" (opcional, sem itens) não aparece no Figma; a numeração começa na etapa seguinte.
     const etapasVisiveis = etapas.filter(
       (e) => !(e.opcional && !e.final && e.subEtapas.length === 0 && e.itens.length === 0),
     );

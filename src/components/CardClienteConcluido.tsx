@@ -7,19 +7,16 @@ import type { ClienteConcluido, ProjetoConcluido } from '../types/cliente';
 import { Scale, useResponsive } from '../utils/responsividade';
 import { BotaoAcao } from './BotaoAcao';
 
-// Os mesmos desenhos das abas (Figma), pintados de escuro sobre o card claro.
 const ICONE_CLIENTE = require('../../assets/icones/aba-clientes.png');
 const ICONE_STATUS = require('../../assets/icones/aba-concluidos.png');
 const ICONE_FUNCIONARIA = require('../../assets/icones/aba-funcionarios.png');
 
 type Props = {
   cliente: ClienteConcluido;
-  /** Card aberto mostra os botões "Reabrir Projeto" e "Entregar Projeto". */
   aberto: boolean;
   onAlternar: () => void;
   onReabrir: (projeto: ProjetoConcluido) => void;
   onEntregar: (projeto: ProjetoConcluido) => void;
-  /** Projeto sendo reaberto agora (mostra o carregando no botão). */
   reabrindoId: string | null;
 };
 
@@ -32,16 +29,11 @@ function descreverResponsaveis(projetos: ProjetoConcluido[]): string {
   return nomes.length ? nomes.join(', ') : 'Sem responsável';
 }
 
-/**
- * Card da aba Concluídos (Figma). Cliente com mais de um projeto escolhe o projeto antes de
- * reabrir ou entregar: reabrir um só já devolve o cliente para a aba Clientes.
- */
 export function CardClienteConcluido({ cliente, aberto, onAlternar, onReabrir, onEntregar, reabrindoId }: Props) {
   const { s } = useResponsive();
   const styles = useMemo(() => createStyles(s), [s]);
   const [projetoId, setProjetoId] = useState(cliente.projetos[0]?.id ?? null);
 
-  // A lista recarregou e o projeto escolhido sumiu: volta para o primeiro.
   useEffect(() => {
     if (!cliente.projetos.some((p) => p.id === projetoId)) {
       setProjetoId(cliente.projetos[0]?.id ?? null);

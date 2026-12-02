@@ -24,10 +24,6 @@ type Rota = RouteProp<RootStackParamList, 'CadastroCliente'>;
 const somenteDigitos = (valor: string) => valor.replace(/\D/g, '');
 const textoOuNulo = (valor: string) => valor.trim() || null;
 
-/**
- * Cadastro (sem parâmetro) e edição (com o cliente, campos já preenchidos).
- * O endereço da obra só aparece no cadastro: ele vai para o primeiro projeto e depois é editado no projeto.
- */
 export default function TelaCadastroCliente() {
   const { s } = useResponsive();
   const insets = useSafeAreaInsets();
@@ -50,7 +46,6 @@ export default function TelaCadastroCliente() {
   const [sucesso, setSucesso] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
 
-  // Ao completar os 8 dígitos do CEP, preenche o endereço pelo ViaCEP.
   const preencherPorCep = async (
     valor: string,
     setCepCampo: (v: string) => void,
@@ -92,12 +87,10 @@ export default function TelaCadastroCliente() {
         cpf: textoOuNulo(cpf),
       };
       if (existente) {
-        // O app não edita o ponto de referência; manda o que já estava para não apagar.
         await atualizarCliente(existente.id, { ...dados, pontoReferencia: existente.pontoReferencia });
       } else {
         await cadastrarCliente({ ...dados, enderecoObra: textoOuNulo(enderecoObra) });
       }
-      // Mostra a confirmação por 1 segundo e volta; a tela anterior recarrega sozinha ao ter foco.
       setSucesso(true);
       setTimeout(() => navigation.goBack(), 1000);
     } catch (e) {

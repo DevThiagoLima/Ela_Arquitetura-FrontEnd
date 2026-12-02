@@ -10,17 +10,12 @@ type Props = {
   titulo: string;
   textoConfirmar?: string;
   textoCancelar?: string;
-  /** Cor do botão de confirmar (ex.: verde no "Entregar Projeto?" do Figma). */
   corConfirmar?: string;
   carregando?: boolean;
   onConfirmar: () => void;
   onCancelar: () => void;
 };
 
-/**
- * Pergunta de confirmação no estilo do Figma (Frames 32 e 33).
- * Usa Modal em vez de Alert.alert porque o Alert não funciona na versão web.
- */
 export function CaixaConfirmacao({
   visivel,
   titulo,

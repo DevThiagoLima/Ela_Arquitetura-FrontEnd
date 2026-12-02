@@ -1,4 +1,3 @@
-// Contrato com a API em C# (AuthController).
 export interface LoginRequest {
   email: string;
   senha: string;
@@ -16,5 +15,4 @@ export interface RefreshResponse {
   refreshToken: string;
 }
 
-/** O que fica guardado no aparelho entre uma abertura do app e outra. */
 export type Sessao = LoginResponse;

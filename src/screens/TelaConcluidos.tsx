@@ -16,7 +16,6 @@ import { entregarPeloWhatsApp } from '../utils/whatsapp';
 
 type Entrega = { cliente: ClienteConcluido; projeto: ProjetoConcluido };
 
-/** Clientes com todos os projetos concluídos: daqui o projeto é reaberto ou entregue pelo WhatsApp. */
 export default function TelaConcluidos() {
   const { s } = useResponsive();
   const insets = useSafeAreaInsets();
@@ -43,7 +42,6 @@ export default function TelaConcluidos() {
     }
   };
 
-  // Recarrega sempre que a aba fica visível (um projeto pode ter sido concluído no checklist).
   useFocusEffect(
     useCallback(() => {
       setErroAcao(null);
@@ -52,7 +50,6 @@ export default function TelaConcluidos() {
     }, []),
   );
 
-  // Reabrir um projeto devolve o cliente para a aba Clientes, então o card sai daqui.
   const reabrir = async (projeto: ProjetoConcluido) => {
     setErroAcao(null);
     setReabrindoId(projeto.id);
@@ -76,7 +73,6 @@ export default function TelaConcluidos() {
     setEntrega({ cliente, projeto });
   };
 
-  // Abre o WhatsApp do cliente com a mensagem já escrita; quem envia é a usuária.
   const entregar = () => {
     const linkDrive = entrega?.projeto.linkDrive;
     if (!entrega || !linkDrive) return;

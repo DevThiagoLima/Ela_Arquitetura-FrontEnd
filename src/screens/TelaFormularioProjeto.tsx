@@ -33,10 +33,6 @@ import { Scale, useResponsive } from '../utils/responsividade';
 type Navegacao = NativeStackNavigationProp<RootStackParamList>;
 type Rota = RouteProp<RootStackParamList, 'FormularioProjeto'>;
 
-/**
- * Novo projeto do cliente (sem `projeto`) e edição (com ele): nome, endereço da obra e funcionária responsável.
- * Cada projeto tem os próprios dados; nada é copiado de outro projeto do cliente.
- */
 export default function TelaFormularioProjeto() {
   const { s } = useResponsive();
   const insets = useSafeAreaInsets();
@@ -65,7 +61,6 @@ export default function TelaFormularioProjeto() {
     };
   }, []);
 
-  // Ao completar os 8 dígitos do CEP, preenche o endereço pelo ViaCEP.
   const preencherPorCep = async (valor: string) => {
     const digitos = somenteDigitos(valor).slice(0, 8);
     setCepObra(digitos);
@@ -102,7 +97,6 @@ export default function TelaFormularioProjeto() {
     setSalvando(true);
     try {
       const salvo = existente ? await atualizarProjeto(existente.id, dados) : await criarProjeto(clienteId, dados);
-      // Mostra a confirmação por 1 segundo e volta para o checklist já com este projeto selecionado.
       setSucesso(true);
       setTimeout(() => navigation.popTo('Checklist', { clienteId, projetoId: salvo.id }), 1000);
     } catch (e) {

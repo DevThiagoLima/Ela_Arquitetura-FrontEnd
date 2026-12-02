@@ -14,18 +14,12 @@ type Props = {
   projetos: Projeto[];
   projetoSelecionadoId: string | null;
   onSelecionar: (projetoId: string) => void;
-  /** Abre a edição do projeto (nome, endereço da obra e responsável). */
   onEditar: (projeto: Projeto) => void;
-  /** Só aparece com mais de um projeto: todo cliente precisa ter pelo menos um. */
   onExcluir: (projeto: Projeto) => void;
   onNovo: () => void;
   onFechar: () => void;
 };
 
-/**
- * Caixa com os projetos do cliente: escolher qual aparece no card, editar, excluir ou criar um projeto.
- * Mesmo visual da CaixaConfirmacao (Modal, porque o Alert não funciona na versão web).
- */
 export function SeletorProjeto({
   visivel,
   nomeCliente,
@@ -40,7 +34,6 @@ export function SeletorProjeto({
   const { s } = useResponsive();
   const styles = useMemo(() => createStyles(s), [s]);
 
-  // Fecha a caixa antes de seguir, para ela não ficar aberta por cima da próxima tela.
   const fecharE = (acao: () => void) => () => {
     onFechar();
     acao();

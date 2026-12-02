@@ -16,7 +16,6 @@ import { fonts } from '../theme/tipografia';
 import { Scale, useResponsive } from '../utils/responsividade';
 import type { Cliente } from '../types/cliente';
 
-// Aba dentro do stack: escuta o toque na aba e também abre telas do stack (CadastroCliente).
 type Navegacao = CompositeNavigationProp<
   BottomTabNavigationProp<AbasParamList, 'Clientes'>,
   NativeStackNavigationProp<RootStackParamList>
@@ -45,9 +44,6 @@ export default function TelaClientes() {
     }
   };
 
-  // Carrega sempre que a tela fica visível (inclusive ao voltar do cadastro) e
-  // refaz a busca enquanto o usuário digita, esperando ele parar por um instante
-  // para não chamar a API a cada letra.
   useFocusEffect(
     useCallback(() => {
       const termo = busca.trim();
@@ -56,8 +52,6 @@ export default function TelaClientes() {
     }, [busca]),
   );
 
-  // Tocar na aba Clientes volta para a lista completa. Se havia busca, limpar o
-  // campo já recarrega; vindo de outra aba, o useFocusEffect acima já recarrega.
   useEffect(() => {
     return navigation.addListener('tabPress', () => {
       if (busca) {
